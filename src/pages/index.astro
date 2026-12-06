@@ -1,0 +1,243 @@
+---
+import "@fontsource/barlow-condensed/latin-700.css";
+import "@fontsource-variable/manrope/wght.css";
+import "../styles/global.css";
+
+import Icon from "../components/Icon.astro";
+import { business, directions, mapEmbed, photosLink, quoteLink, reviewsLink, services } from "../business";
+import { photos, reviews } from "../media";
+
+const title = "Brother’s Automotive | Martelinho de Ouro e Funilaria no Tremembé";
+const description = "Martelinho de Ouro, funilaria e pintura, reparo de amassados em carros e motos, polimento e cristalização no Jardim Tremembe, São Paulo.";
+const sections = [
+  { href: "#servicos", name: "Serviços" },
+  { href: "#fotos", name: "Fotos" },
+  { href: "#avaliacoes", name: "Avaliações" },
+  { href: "#localizacao", name: "Localização" },
+];
+const quote = quoteLink();
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "AutoBodyShop",
+  name: business.name,
+  description,
+  telephone: business.phoneInternational,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${business.street} - ${business.neighborhood}`,
+    addressLocality: business.city,
+    addressRegion: business.state,
+    postalCode: business.postalCode,
+    addressCountry: "BR",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "08:00",
+    closes: "18:00",
+  },
+  hasMap: business.maps,
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#111313" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}></script>
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="shell header-inner flex items-center justify-between">
+        <a class="wordmark" href="#inicio" aria-label="Brother’s Automotive — início">
+          <span class="wordmark-icon" aria-hidden="true">B<span>A</span></span>
+          <span class="wordmark-text">BROTHER'S<span>AUTOMOTIVE<sup>®</sup></span></span>
+        </a>
+
+        <nav class="desktop-nav hidden lg:flex items-center gap-8" aria-label="Menu principal">
+          {sections.map(section => <a href={section.href}>{section.name}</a>)}
+        </nav>
+
+        <a class="button button-gold header-quote hidden sm:inline-flex" href={quote} target="_blank" rel="noopener noreferrer">
+          <Icon name="message" /> Pedir orçamento
+        </a>
+
+        <details class="mobile-nav lg:hidden">
+          <summary aria-label="Menu de navegação">
+            <Icon class="menu-open" name="menu" />
+            <Icon class="menu-close" name="close" />
+          </summary>
+          <nav aria-label="Menu principal">
+            {sections.map(section => <a href={section.href}>{section.name}</a>)}
+            <a class="button button-gold sm:hidden" href={quote} target="_blank" rel="noopener noreferrer">
+              <Icon name="message" /> Pedir orçamento
+            </a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section id="inicio" class="hero" aria-labelledby="inicio-titulo">
+        <div class="hero-visual" aria-hidden="true">
+          <img src="/fotos/destaque.webp" width="1600" height="1200" alt="" fetchpriority="high" />
+        </div>
+        <div class="shell hero-inner">
+          <div class="hero-content">
+            <p class="eyebrow hero-location"><Icon name="map" /> Tremembé · São Paulo</p>
+            <h1 id="inicio-titulo">Martelinho <span class="hero-title-phrase">de ouro</span> <span class="hero-title-accent">e funilaria.</span></h1>
+            <p class="hero-description">Reparo de amassados em carros e motos, pintura automotiva e recuperação da lataria após colisões.</p>
+            <div class="flex flex-wrap gap-3">
+              <a class="button button-gold" href={quote} target="_blank" rel="noopener noreferrer">
+                <Icon name="message" /> Pedir orçamento
+              </a>
+              <a class="button button-outline" href="#servicos">Ver serviços</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust-bar">
+        <div class="shell trust-inner">
+          <a class="trust-item trust-rating" href="#avaliacoes">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span><strong>{business.rating}</strong> <span class="trust-detail">· {business.reviewCount} avaliações no Google</span></span>
+          </a>
+          <a class="trust-item" href="#localizacao">
+            <Icon name="map" /> <span>Jardim Tremembe, São Paulo</span>
+          </a>
+          <a class="trust-item" href="#localizacao">
+            <Icon name="clock" /> <span>Seg. a sex., das 8h às 18h</span>
+          </a>
+        </div>
+      </div>
+
+      <section class="section section-paper" id="servicos" aria-labelledby="servicos-titulo">
+        <div class="shell">
+          <header class="section-header">
+            <div>
+              <p class="eyebrow"><span></span> Serviços</p>
+              <h2 id="servicos-titulo">Reparos e acabamento</h2>
+            </div>
+            <p>Avaliamos a lataria e a pintura de cada peça para indicar a técnica de reparo adequada.</p>
+          </header>
+
+          <div class="services-grid grid grid-cols-1 md:grid-cols-6">
+            {services.map((service, index) => (
+              <article class:list={["service-card", index < 3 ? "md:col-span-2" : "md:col-span-3"]}>
+                <div class="service-icon"><Icon name={service.icon} /></div>
+                <h3>{service.name}</h3>
+                <p>{service.description}</p>
+                <a href={quoteLink(service.name)} target="_blank" rel="noopener noreferrer" aria-label={`Pedir orçamento para ${service.name.toLowerCase()}`}>
+                  Pedir orçamento
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-gallery" id="fotos" aria-labelledby="fotos-titulo">
+        <div class="shell">
+          <header class="section-header">
+            <div>
+              <p class="eyebrow"><span></span> Galeria</p>
+              <h2 id="fotos-titulo">Por dentro da oficina</h2>
+            </div>
+            <a class="button button-outline" href={photosLink} target="_blank" rel="noopener noreferrer">
+              <Icon name="camera" /> Mais fotos no Google Maps
+            </a>
+          </header>
+          <div class="photo-grid grid">
+            {photos.map(photo => (
+              <figure class={photo.layout}>
+                <img src={photo.src} width={photo.width} height={photo.height} loading="lazy" decoding="async" alt={photo.alt} />
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p class="photo-credit">Imagens do perfil da Brother’s Automotive no Google Maps.</p>
+        </div>
+      </section>
+
+      <section class="section section-paper" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+        <div class="shell">
+          <header class="section-header">
+            <div>
+              <p class="eyebrow"><span></span> Avaliações</p>
+              <h2 id="avaliacoes-titulo">Quem já passou por aqui</h2>
+            </div>
+            <a class="button button-light" href={reviewsLink} target="_blank" rel="noopener noreferrer">Todas as avaliações no Google</a>
+          </header>
+
+          <div class="review-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+            <div class="rating-card">
+              <strong>{business.rating}</strong>
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span>{business.reviewCount} avaliações no Google</span>
+            </div>
+            {reviews.map(review => (
+              <figure class="review-card">
+                <span class="stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                <blockquote><p>“{review.excerpt}”</p></blockquote>
+                <figcaption>
+                  <span class="review-initials" aria-hidden="true">{review.initials}</span>
+                  <span><strong>{review.author}</strong><small>Google Maps</small></span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-contact" id="localizacao" aria-labelledby="localizacao-titulo">
+        <div class="shell contact-grid grid md:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p class="eyebrow"><span></span> Localização e contato</p>
+            <h2 id="localizacao-titulo">Visite a Brother’s</h2>
+            <address class="contact-details">
+              <div><Icon name="map" /><p><strong>{business.street}</strong><br />{business.neighborhood}, {business.city} – {business.state}<br />CEP {business.postalCode}</p></div>
+              <div><Icon name="clock" /><p><strong>Segunda a sexta, das 8h às 18h</strong><br />Fechado aos sábados e domingos</p></div>
+              <div><Icon name="phone" /><a href={`tel:${business.phoneInternational}`}>{business.phone}</a></div>
+            </address>
+            <div class="flex flex-wrap gap-3">
+              <a class="button button-gold" href={quote} target="_blank" rel="noopener noreferrer"><Icon name="message" /> Pedir orçamento</a>
+              <a class="button button-outline" href={directions} target="_blank" rel="noopener noreferrer"><Icon name="map" /> Como chegar</a>
+            </div>
+          </div>
+          <iframe class="contact-map" src={mapEmbed} title="Mapa da Brother’s Automotive no Jardim Tremembe, São Paulo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell flex flex-wrap items-center justify-between gap-3">
+        <span>{business.name}</span>
+        <a href="#inicio">Voltar ao início</a>
+      </div>
+    </footer>
+
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>(".mobile-nav");
+      menu?.addEventListener("click", event => {
+        if (event.target instanceof Element && event.target.closest("a")) menu.open = false;
+      });
+      menu?.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menu.open) {
+          menu.open = false;
+          menu.querySelector("summary")?.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
