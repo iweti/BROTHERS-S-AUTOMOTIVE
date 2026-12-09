@@ -36,11 +36,6 @@ export const services = [
     description: "Reparo de marcas de portas, amassados de estacionamento e outros danos na lataria.",
   },
   {
-    icon: "bike",
-    name: "Conserto de amassados em motos",
-    description: "Recuperação de amassados em tanques e outras peças metálicas, conforme o estado da peça.",
-  },
-  {
     icon: "hammer",
     name: "Recuperação de amassados sem pintura",
     description: "Martelinho de Ouro para recuperar o formato da lataria e preservar a pintura original quando o dano permite.",
