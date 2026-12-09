@@ -3,6 +3,8 @@ import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource-variable/manrope/wght.css";
 import "../styles/global.css";
 
+import { Image } from "astro:assets";
+import destaque from "../assets/fotos/destaque.webp";
 import Icon from "../components/Icon.astro";
 import {
     business,
@@ -134,12 +136,12 @@ const schema = {
         <main id="conteudo">
             <section id="inicio" class="hero" aria-labelledby="inicio-titulo">
                 <div class="hero-visual" aria-hidden="true">
-                    <img
-                        src="/fotos/destaque.webp"
-                        width="1600"
-                        height="1200"
+                    <Image
+                        src={destaque}
+                        widths={[480, 800, 1200, 1600]}
+                        sizes="(max-width: 47.999rem) 100vw, (max-width: 55rem) 79vw, 67vw"
                         alt=""
-                        fetchpriority="high"
+                        priority
                     />
                 </div>
                 <div class="shell hero-inner">
@@ -265,12 +267,10 @@ const schema = {
                     <div class="photo-grid grid">
                         {photos.map((photo) => (
                             <figure class={photo.layout}>
-                                <img
+                                <Image
                                     src={photo.src}
-                                    width={photo.width}
-                                    height={photo.height}
-                                    loading="lazy"
-                                    decoding="async"
+                                    widths={photo.widths}
+                                    sizes={photo.sizes}
                                     alt={photo.alt}
                                 />
                                 <figcaption>{photo.caption}</figcaption>
