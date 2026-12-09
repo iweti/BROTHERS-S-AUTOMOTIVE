@@ -32,22 +32,22 @@ export function quoteLink(service?: string) {
 export const services = [
   {
     icon: "car",
-    name: "Conserto de amassados em carros",
-    description: "Reparo de marcas de portas, amassados de estacionamento e outros danos na lataria.",
+    name: "Reparo de amassados",
+    description: "Correção de amassados na lataria causados por batidas, impactos de portas e incidentes em estacionamentos.",
   },
   {
     icon: "hammer",
-    name: "Recuperação de amassados sem pintura",
-    description: "Martelinho de Ouro para recuperar o formato da lataria e preservar a pintura original quando o dano permite.",
+    name: "Martelinho de Ouro",
+    description: "Remoção de amassados sem necessidade de repintura, preservando a pintura original do veículo.",
   },
   {
     icon: "paint",
-    name: "Recuperação de amassados com pintura",
-    description: "Funilaria e repintura para peças com riscos profundos, pintura comprometida ou danos de colisão.",
+    name: "Funilaria e pintura",
+    description: "Reparação de danos na lataria, riscos profundos e avarias de colisão, restaurando a pintura e o acabamento do veículo.",
   },
   {
     icon: "sparkle",
     name: "Polimento e cristalização",
-    description: "Tratamento da pintura para reduzir marcas superficiais, recuperar o brilho e proteger o acabamento.",
+    description: "Correção de imperfeições superficiais, recuperação do brilho e proteção da pintura automotiva.",
   },
 ] as const;
